@@ -2,6 +2,7 @@ package pj2.igreja;
 
 
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.core.io.ClassPathResource;
@@ -94,11 +95,12 @@ public class EscalaController2 {
 
     
     @GetMapping("/api/escala/gerar") 
+    @ResponseBody
     public List<String> gerarSorteioExemplo() {
-        List<String> todosOsIrmaos = List.of("Pr Otacílio", "Co-pastor Davi", "Antônio", "Matheus", "Fernando");
-        List<String> irmãosBloqueados = List.of("Antônio");
+        List<String> todosOsIrmaos = List.of("Pr Otacílio", "Co-pastor Davi", "Antônio", "Matheus", "Fernando","Co-pr José Genialdo","Co-pastor Luson");
+        
 
-        List<String> disponiveis = obterIrmaosDisponiveis(todosOsIrmaos, irmãosBloqueados);
+        List<String> disponiveis = obterIrmaosDisponiveis(todosOsIrmaos, Collections.emptyList());
 
         Collections.shuffle(disponiveis);
         

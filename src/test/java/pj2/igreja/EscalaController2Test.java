@@ -4,6 +4,7 @@ import static org.hamcrest.Matchers.greaterThan;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.model;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
@@ -32,5 +33,14 @@ class EscalaController2Test {
         } finally {
             System.setProperty("user.dir", original.toString());
         }
+    }
+
+    @Test
+    void gerarSorteioDeveRetornarIrmaosDisponiveis() throws Exception {
+        MockMvc mockMvc = MockMvcBuilders.standaloneSetup(new EscalaController2()).build();
+
+        mockMvc.perform(get("/api/escala/gerar"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$", hasSize(7)));
     }
 }
