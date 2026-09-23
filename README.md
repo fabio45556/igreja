@@ -6,8 +6,10 @@ reduzindo o tempo que faço
 
 
 funcionalidades (em desenvolvimento)
+
 -escala sorteada: função que sorteia os voluntários de forma aleatória 
 com a restrição de não repetir mais do que duas vezes o mesmo voluntário evitando de sobrecarregar o voluntário
+
 -voluntários com restrição: voluntários que não podem ir pra portaria, som por serem dirigentes, porteiros que não podem estar no som e outros casos
 
 o que foi feito
